@@ -1,3 +1,5 @@
 (sym_lib_table
-  (lib (name picodvi)(type Legacy)(uri ${KIPRJMOD}/picodvi.lib)(options "")(descr ""))
+	(version 7)
+	(lib (name "picodvi") (type "Legacy") (uri "${KIPRJMOD}/picodvi.lib") (options "") (descr ""))
+	(lib (name "picodvi-cache") (type "Legacy") (uri "C:/github/PicoDVI-xep80/hardware/board/picodvi-cache.lib") (options "") (descr "Veraltete Projektcache-Bibliothek"))
 )
