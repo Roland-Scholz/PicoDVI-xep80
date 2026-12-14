@@ -76,16 +76,14 @@ module shell_bottom() {
         base_shape_holder();
     translate([0, 0+2*thick])
         base_shape_holder();    
-
-
     
-    translate([0, 26, 10])
+    translate([0, 26, 8])
         cube([8,4, zmax/2]);
-    translate([0, ymax-28, 10])
+    translate([0, ymax-28, 8])
         cube([8,4, zmax/2]);
-    translate([xmax-edge-2*thick+1, 26, 10])
+    translate([xmax-edge-2*thick+1, 26, 8])
         cube([8,4, zmax/2]);
-    translate([xmax-edge-2*thick+1, ymax-28, 10])
+    translate([xmax-edge-2*thick+1, ymax-28, 8])
         cube([8,4, zmax/2]);
     
     //feet, set PCB on top
