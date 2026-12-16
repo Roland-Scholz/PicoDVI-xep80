@@ -1,3 +1,5 @@
+use <SF Atarian System.ttf>
+
 $fn = 20;
 
 thick = 2;
@@ -11,7 +13,7 @@ ledx = 142;
 ledy = 12;
 
 edge=5;
-
+/*
 translate([40, 0, 0])
     rotate([180, 0, -90])
         hilfslineal(10);
@@ -19,7 +21,11 @@ translate([40, 0, 0])
 translate([40, -31.3, 0])
     rotate([180, 0, -90])
         hilfslineal(10);
-
+*/
+/*
+translate([0, 0, -0.2])
+    beschriftung();
+*/
 translate([0, 0, 1.6])
     rotate([180,0,0]) {
         shape();
@@ -73,9 +79,9 @@ module shape() {
         
         translate([24, 10+10.5, 0])
             led3();
-        translate([64, 10+10.5, 0])
+        translate([84, 10+10.5, 0])
             led3();
-        translate([79, 10+10.5, 0])
+        translate([84+17.5, 10+10.5, 0])
             led3();
     }
     
@@ -139,6 +145,82 @@ module base_shape_2d(th) {
     
     polygon([[0, zmax-edge-2*th], [0, edge], [edge,0], [xmax-edge-2*th, 0], [xmax-2*th, edge], [xmax-2*th, zmax-edge-2*th],[xmax-edge-2*th, zmax-2*th], [edge, zmax-2*th]  ]);
 }
+module beschriftung() {
+    
+    
+       
+    translate([49,-29.5, 0])
+        cube([25, 0.6, 0.2]);
+    
+    translate([49,-11.75, 0])
+        cube([25, 0.6, 0.2]);
+  
+    linear_extrude(0.2){
+/*    
+    translate([47,-11.5, 0])
+    mirror([0,1,0])
+    scale([0.1,0.1,0.1])
+    import(file = "SALLY-Logo.svg");
+            
+    translate([127, -25.5, -2 ])
+    rotate([180, 0, 0])
+    {
+        text("Drive        A           B           C          D ", 3
+    , "Arial:style=Bold"  );
+    }
+    
+    translate([145, -10, -2 ])
+    rotate([180, 0, 0])
+    {
+        text("DD        FM        Side B", 3
+    , "Arial:style=Bold"  );
+    }
+
+    translate([210, -16, -2 ])
+    rotate([180, 0, 0])
+    {
+        text("Reset", 3
+    , "Arial:style=Bold"  );
+    }
+*/    
+
+    translate([49, -18, -2])
+    rotate([180, 0, 0])
+    {
+        text("XEP80-III", 6
+    , "SF Atarian System:style=Bold"  );
+    }
+    
+    translate([160, -18.5, -2 ])
+    rotate([180, 0, 0])
+    {
+        text("ABBUC", 10, "SF Atarian System:style=Regular");
+    }
+
+    translate([22, -28, -2 ])
+    rotate([180, 0, 0])
+    {
+        text("ON -", 3
+    , "Arial:style=Bold"  );
+    }
+
+    translate([20.00, -10.5, -2 ])
+    rotate([180, 0, 0])
+    {
+        text("OFF -", 3
+    , "Arial:style=Bold"  );
+    }
+    
+    translate([33, -5, -2 ])
+    rotate([180, 0, 0])
+    {
+        text("Power                                RX          TX", 3
+    , "Arial:style=Bold"  );
+    }
+}
+    
+}
+
 
 module hilfslineal(laenge = 100) {
     %union() { // Das % macht das Lineal transparent und schließt es vom Export aus
